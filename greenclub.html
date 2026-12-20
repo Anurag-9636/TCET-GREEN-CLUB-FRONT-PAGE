@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TCET's Green Club | Small Steps. Greener Future.</title>
+
+  <!-- Google Fonts: Fraunces (Editorial Serif) & Plus Jakarta Sans (Modern Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pine: {
+              DEFAULT: '#1B4332',
+              deep: '#122B20',
+              mid: '#2D6A4F',
+            },
+            moss: {
+              DEFAULT: '#52796F',
+              soft: '#D8F3DC',
+              mist: '#EDF6F0',
+              line: '#CFE0D5',
+            },
+            paper: '#FAF9F6',
+            ink: '#1F2933',
+            terra: {
+              DEFAULT: '#C86D51',
+              soft: '#F8EBE6',
+              dark: '#A9543B',
+            },
+          },
+          fontFamily: {
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            editorial: '0 8px 30px -12px rgba(27, 67, 50, 0.12)',
+            lift: '0 18px 38px -14px rgba(27, 67, 50, 0.18)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle organic paper texture using CSS radial dots */
+    .paper-bg {
+      background-color: #FAF9F6;
+      background-image: radial-gradient(rgba(82, 121, 111, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Gentle editorial card hover lift */
+    .bento-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 38px -14px rgba(27, 67, 50, 0.16);
+      border-color: #52796F;
+    }
+
+    /* Modal & Toast animations */
+    @keyframes fadePop {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-pop {
+      animation: fadePop 0.22s ease-out forwards;
+    }
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-in {
+      animation: toastSlide 0.24s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="paper-bg text-ink font-sans antialiased selection:bg-moss-soft selection:text-pine">
+
+  <!-- ==================== 1. STICKY NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-50 bg-paper/90 backdrop-blur-md border-b border-moss-line/80">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo & Wordmark -->
+      <a href="#home" class="flex items-center gap-3 group shrink-0">
+        <!-- Custom Circular SVG Logo matching TCET's Green Club mountain-and-wave emblem -->
+        <svg
+          class="w-10 h-10 rounded-full ring-2 ring-moss-line shadow-sm transition-transform duration-200 group-hover:scale-105"
+          viewBox="0 0 100 100"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-label="TCET's Green Club emblem"
+        >
+          <circle cx="50" cy="50" r="48" fill="#FFFFFF" stroke="#1B4332" stroke-width="3.5" />
+          <path d="M50 13 A37 37 0 0 1 87 50 L13 50 A37 37 0 0 1 50 13 Z" fill="#EDF6F0" />
+          <!-- Mountains -->
+          <path d="M17 58 L38 29 L52 50 L62 37 L83 58 Z" fill="#1B4332" />
+          <path d="M38 29 L45 39 L39 41 L34 35 Z" fill="#FFFFFF" opacity="0.9" />
+          <path d="M62 37 L68 44 L61 45 L58 42 Z" fill="#FFFFFF" opacity="0.9" />
+          <!-- Moss slope -->
+          <path d="M12 56 Q34 45 50 56 T88 56 L88 65 Q50 55 12 65 Z" fill="#52796F" />
+          <!-- Coastal wave -->
+          <path d="M14 65 Q38 57 55 67 T86 63 L86 72 Q50 83 14 72 Z" fill="#0EA5E9" />
+          <!-- Bottom emblem arc -->
+          <path d="M17 73 A37 37 0 0 0 83 73 Z" fill="#1B4332" />
+          <text x="50" y="24" text-anchor="middle" fill="#1B4332" font-size="8.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">TCET's</text>
+          <text x="50" y="83" text-anchor="middle" fill="#FFFFFF" font-size="7" font-weight="700" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="0.5">GREEN CLUB</text>
+        </svg>
+        <div class="leading-tight">
+          <span class="block font-serif font-bold text-pine text-base sm:text-lg tracking-tight">TCET's GREEN CLUB</span>
+          <span class="hidden sm:block text-[11px] font-medium text-moss tracking-wide">Campus Eco-Almanac</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <ul class="hidden lg:flex items-center gap-1 text-sm font-semibold">
+        <li><a href="#home" class="px-3 py-2 rounded-full text-pine hover:bg-moss-mist transition-colors">Home</a></li>
+        <li><a href="#about" class="px-3 py-2 rounded-full text-ink/80 hover:text-pine hover:bg-moss-mist transition-colors">About</a></li>
+        <li><a href="#initiatives" class="px-3 py-2 rounded-full text-ink/80 hover:text-pine hover:bg-moss-mist transition-colors">Initiatives</a></li>
+        <li><a href="#events" class="px-3 py-2 rounded-full text-ink/80 hover:text-pine hover:bg-moss-mist transition-colors">Events</a></li>
+        <li><a href="#magazine" class="px-3 py-2 rounded-full text-ink/80 hover:text-pine hover:bg-moss-mist transition-colors">E-Magazine</a></li>
+        <li><a href="#gallery" class="px-3 py-2 rounded-full text-ink/80 hover:text-pine hover:bg-moss-mist transition-colors">Gallery</a></li>
+        <li><a href="#community" class="px-3 py-2 rounded-full text-ink/80 hover:text-pine hover:bg-moss-mist transition-colors">Community</a></li>
+        <li><a href="#contact" class="px-3 py-2 rounded-full text-ink/80 hover:text-pine hover:bg-moss-mist transition-colors">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2">
+        <a
+          href="#events"
+          onclick="switchEventTab('register')"
+          class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-pine text-paper text-sm font-semibold hover:bg-pine-mid transition-colors shadow-sm"
+        >
+          Join Us
+        </a>
+        <!-- Mobile Hamburger Button -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+          class="lg:hidden p-2.5 rounded-xl border border-moss-line text-pine hover:bg-moss-mist transition-colors"
+        >
+          <svg id="iconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="iconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-paper border-b border-moss-line px-4 pb-4 pt-2 shadow-editorial">
+      <div class="grid grid-cols-2 gap-1.5 text-sm font-semibold">
+        <a href="#home" class="mobile-link px-3 py-2 rounded-xl text-pine bg-moss-mist">Home</a>
+        <a href="#about" class="mobile-link px-3 py-2 rounded-xl text-ink/80 hover:bg-moss-mist">About</a>
+        <a href="#initiatives" class="mobile-link px-3 py-2 rounded-xl text-ink/80 hover:bg-moss-mist">Initiatives</a>
+        <a href="#events" class="mobile-link px-3 py-2 rounded-xl text-ink/80 hover:bg-moss-mist">Events</a>
+        <a href="#magazine" class="mobile-link px-3 py-2 rounded-xl text-ink/80 hover:bg-moss-mist">E-Magazine</a>
+        <a href="#gallery" class="mobile-link px-3 py-2 rounded-xl text-ink/80 hover:bg-moss-mist">Gallery</a>
+        <a href="#community" class="mobile-link px-3 py-2 rounded-xl text-ink/80 hover:bg-moss-mist">Community</a>
+        <a href="#contact" class="mobile-link px-3 py-2 rounded-xl text-ink/80 hover:bg-moss-mist">Contact</a>
+      </div>
+      <a href="#events" onclick="switchEventTab('register')" class="mobile-link mt-3 block w-full py-2.5 rounded-xl bg-pine text-paper text-center text-sm font-semibold">
+        Join Us / Register
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION (Asymmetric Editorial Bento) ==================== -->
+  <section id="home" class="relative py-12 sm:py-20 lg:py-24 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Column: Editorial Headline & CTAs -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-moss-mist border border-moss-line text-pine text-xs font-semibold tracking-wide mb-6">
+            <span class="w-2 h-2 rounded-full bg-terra"></span>
+            Thakur College of Engineering &amp; Technology &bull; Mumbai
+          </div>
+
+          <h1 class="font-serif font-extrabold text-pine text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.06] mb-4">
+            TCET's <span class="italic font-semibold text-moss">GREEN</span> CLUB
+          </h1>
+
+          <p class="font-serif text-xl sm:text-2xl text-terra font-semibold mb-4">
+            Small Steps. Greener Future.
+          </p>
+
+          <p class="text-base sm:text-lg text-ink/80 leading-relaxed max-w-2xl mb-8">
+            <strong class="text-pine font-semibold">Raising awareness, one action at a time.</strong>
+            We are a student-driven environmental community turning everyday curiosity into coastal cleanups,
+            campus sustainability drives, creative upcycling, and climate conversations.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5">
+            <a
+              href="#initiatives"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-pine text-paper font-semibold text-sm sm:text-base hover:bg-pine-mid transition-colors shadow-editorial"
+            >
+              Explore Initiatives
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+            <a
+              href="#community"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white border border-moss-line text-pine font-semibold text-sm sm:text-base hover:bg-moss-mist transition-colors"
+            >
+              Join the Movement
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Asymmetric Botanical Bento Stack -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+          <!-- Next Flagship Drive Card (No fake countdown / honest TBA) -->
+          <div class="col-span-2 rounded-3xl bg-pine text-paper p-6 shadow-editorial relative overflow-hidden">
+            <svg class="pointer-events-none absolute -right-8 -bottom-8 w-40 h-40 text-moss/20" viewBox="0 0 100 100" fill="currentColor">
+              <path d="M50 5C76 5 95 28 95 55C95 82 74 95 50 95C26 95 5 82 5 55C5 28 24 5 50 5Z" />
+            </svg>
+            <div class="relative flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider text-moss-soft">
+                Next Flagship Drive
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-terra/90 text-white text-[11px] font-bold">
+                Dates To Be Announced
+              </span>
+            </div>
+            <h2 class="relative font-serif font-bold text-2xl leading-snug mb-2">
+              A.Y. 2026–27 Season
+            </h2>
+            <p class="relative text-sm text-paper/80 leading-relaxed mb-4">
+              Confirmed schedules, venues, and registration links are announced first on
+              <a href="https://www.instagram.com/tcet_greenclub/" target="_blank" rel="noopener noreferrer" class="underline decoration-moss-soft text-white font-semibold">@tcet_greenclub</a>.
+            </p>
+            <a
+              href="#events"
+              class="relative inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-moss-soft hover:text-white transition-colors"
+            >
+              Open Events Portal
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <!-- 4 Core Pillar Mini Bento Tiles -->
+          <div class="rounded-2xl bg-moss-mist border border-moss-line p-4">
+            <span class="text-terra font-serif font-bold text-lg">01</span>
+            <h3 class="font-serif font-bold text-pine text-base mt-1">Awareness</h3>
+            <p class="text-xs text-ink/70 mt-1">Campaigns, debates &amp; eco-cinema.</p>
+          </div>
+          <div class="rounded-2xl bg-white border border-moss-line p-4">
+            <span class="text-moss font-serif font-bold text-lg">02</span>
+            <h3 class="font-serif font-bold text-pine text-base mt-1">Sustainability</h3>
+            <p class="text-xs text-ink/70 mt-1">Mindful campus practices &amp; greenery.</p>
+          </div>
+          <div class="rounded-2xl bg-white border border-moss-line p-4">
+            <span class="text-moss font-serif font-bold text-lg">03</span>
+            <h3 class="font-serif font-bold text-pine text-base mt-1">Zero-Waste</h3>
+            <p class="text-xs text-ink/70 mt-1">Cleanups, Nirmalya &amp; upcycling.</p>
+          </div>
+          <div class="rounded-2xl bg-terra-soft border border-terra/25 p-4">
+            <span class="text-terra-dark font-serif font-bold text-lg">04</span>
+            <h3 class="font-serif font-bold text-pine text-base mt-1">Community</h3>
+            <p class="text-xs text-ink/70 mt-1">School visits &amp; student leadership.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. ABOUT US & PILLARS STRIP ==================== -->
+  <section id="about" class="py-14 sm:py-20 bg-white border-y border-moss-line/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- 4-Item Identity Pill Strip -->
+      <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-12">
+        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-moss-mist border border-moss-line text-pine text-xs sm:text-sm font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-pine"></span> Student-Led
+        </span>
+        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-moss-mist border border-moss-line text-pine text-xs sm:text-sm font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-moss"></span> Eco-Drives
+        </span>
+        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-moss-mist border border-moss-line text-pine text-xs sm:text-sm font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-terra"></span> E-Magazine
+        </span>
+        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-moss-mist border border-moss-line text-pine text-xs sm:text-sm font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-pine-mid"></span> Open to All
+        </span>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-4">
+          <span class="text-xs font-bold uppercase tracking-widest text-terra">About Us</span>
+          <h2 class="font-serif font-bold text-3xl sm:text-4xl text-pine tracking-tight mt-2 mb-4">
+            Our Mission on Campus &amp; Beyond
+          </h2>
+          <p class="text-sm sm:text-base text-ink/75 leading-relaxed mb-5">
+            TCET's Green Club is a student-driven environmental community at Thakur College of Engineering
+            and Technology dedicated to practical action, creative innovation, and ecological literacy.
+          </p>
+          <a
+            href="https://linktr.ee/greenclub23"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-sm font-bold text-pine hover:text-terra transition-colors"
+          >
+            Explore linktr.ee/greenclub23
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+
+        <div class="lg:col-span-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="p-5 rounded-2xl bg-paper border border-moss-line/80">
+            <h3 class="font-serif font-bold text-pine text-base mb-1.5">Environmental Awareness</h3>
+            <p class="text-xs sm:text-sm text-ink/70 leading-relaxed">Inspiring everyday ecological responsibility through campaigns and dialogue.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-paper border border-moss-line/80">
+            <h3 class="font-serif font-bold text-pine text-base mb-1.5">Sustainable Campus</h3>
+            <p class="text-xs sm:text-sm text-ink/70 leading-relaxed">Encouraging low-waste habits and greener student events across TCET.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-paper border border-moss-line/80">
+            <h3 class="font-serif font-bold text-pine text-base mb-1.5">Waste &amp; Recycling</h3>
+            <p class="text-xs sm:text-sm text-ink/70 leading-relaxed">Coastal cleanups, floral Nirmalya collection, and creative upcycling.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-paper border border-moss-line/80">
+            <h3 class="font-serif font-bold text-pine text-base mb-1.5">Water &amp; Energy</h3>
+            <p class="text-xs sm:text-sm text-ink/70 leading-relaxed">Promoting mindful conservation of everyday resources on campus.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-paper border border-moss-line/80">
+            <h3 class="font-serif font-bold text-pine text-base mb-1.5">Biodiversity Care</h3>
+            <p class="text-xs sm:text-sm text-ink/70 leading-relaxed">Tree plantation drives and protecting urban green and coastal habitats.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-paper border border-moss-line/80">
+            <h3 class="font-serif font-bold text-pine text-base mb-1.5">Student Participation</h3>
+            <p class="text-xs sm:text-sm text-ink/70 leading-relaxed">Hands-on leadership through school visits, clubs, and collaborations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. OUR INITIATIVES (Filterable Bento Grid) ==================== -->
+  <section id="initiatives" class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-terra">Our Initiatives</span>
+          <h2 class="font-serif font-bold text-3xl sm:text-4xl text-pine tracking-tight mt-2">
+            Field Notes &amp; Flagship Activities
+          </h2>
+        </div>
+        <p class="text-sm text-ink/70 max-w-md">
+          Styled poster placeholders represent our confirmed <strong class="text-pine">@tcet_greenclub</strong> and Linktree activities.
+          Swap with photos from <code class="px-1.5 py-0.5 rounded bg-moss-mist text-pine text-xs">assets/</code> anytime.
+        </p>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Filter initiatives">
+        <button data-filter="all" class="init-filter px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-pine text-paper shadow-sm transition-colors">All (11)</button>
+        <button data-filter="drives" class="init-filter px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-moss-line text-pine hover:bg-moss-mist transition-colors">Drives</button>
+        <button data-filter="competitions" class="init-filter px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-moss-line text-pine hover:bg-moss-mist transition-colors">Competitions</button>
+        <button data-filter="awareness" class="init-filter px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-moss-line text-pine hover:bg-moss-mist transition-colors">Awareness</button>
+        <button data-filter="community" class="init-filter px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-moss-line text-pine hover:bg-moss-mist transition-colors">Community</button>
+      </div>
+
+      <!-- Bento Grid populated by JS -->
+      <div id="initiativesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. EVENTS PORTAL (3-Tab Interface) ==================== -->
+  <section id="events" class="py-16 sm:py-24 bg-moss-mist/70 border-y border-moss-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-terra">Events Portal</span>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl text-pine tracking-tight mt-2 mb-3">
+          Participate, Register &amp; Look Back
+        </h2>
+        <p class="text-sm sm:text-base text-ink/75">
+          Check upcoming TBA activities, submit your volunteer interest, or browse confirmed past album logs.
+        </p>
+      </div>
+
+      <!-- Tab Buttons -->
+      <div class="flex flex-wrap justify-center gap-2 p-1.5 rounded-full bg-white border border-moss-line max-w-xl mx-auto mb-10 shadow-sm">
+        <button id="tab-upcoming" onclick="switchEventTab('upcoming')" class="event-tab flex-1 min-w-[130px] px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-pine text-paper transition-colors">
+          Upcoming Events
+        </button>
+        <button id="tab-register" onclick="switchEventTab('register')" class="event-tab flex-1 min-w-[130px] px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold text-ink/75 hover:text-pine transition-colors">
+          Volunteer Registration
+        </button>
+        <button id="tab-past" onclick="switchEventTab('past')" class="event-tab flex-1 min-w-[130px] px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold text-ink/75 hover:text-pine transition-colors">
+          Past Highlights
+        </button>
+      </div>
+
+      <!-- Tab Panel 1: Upcoming Events -->
+      <div id="panel-upcoming" class="grid md:grid-cols-3 gap-6">
+        <article class="bento-card bg-white rounded-3xl p-6 border border-moss-line flex flex-col">
+          <span class="self-start px-3 py-1 rounded-full bg-terra-soft text-terra-dark text-xs font-bold mb-4">Date TBA &bull; A.Y. 2026–27</span>
+          <h3 class="font-serif font-bold text-xl text-pine mb-2">Beach Cleanup Drive</h3>
+          <p class="text-sm text-ink/75 leading-relaxed mb-6 flex-grow">
+            Next coastal cleanup session with TCET student volunteers. Venue and reporting time will be posted on Instagram.
+          </p>
+          <button type="button" onclick="openReminderToast('Beach Cleanup Drive')" class="w-full py-2.5 rounded-xl bg-moss-mist hover:bg-pine text-pine hover:text-paper font-bold text-sm transition-colors">
+            Notify Me / Add Reminder
+          </button>
+        </article>
+
+        <article class="bento-card bg-white rounded-3xl p-6 border border-moss-line flex flex-col">
+          <span class="self-start px-3 py-1 rounded-full bg-terra-soft text-terra-dark text-xs font-bold mb-4">Date TBA &bull; A.Y. 2026–27</span>
+          <h3 class="font-serif font-bold text-xl text-pine mb-2">Green Enigma Challenge</h3>
+          <p class="text-sm text-ink/75 leading-relaxed mb-6 flex-grow">
+            Observe &bull; Investigate &bull; Solve. An upcoming edition of our sustainability-themed mystery competition.
+          </p>
+          <button type="button" onclick="openReminderToast('Green Enigma Challenge')" class="w-full py-2.5 rounded-xl bg-moss-mist hover:bg-pine text-pine hover:text-paper font-bold text-sm transition-colors">
+            Notify Me / Add Reminder
+          </button>
+        </article>
+
+        <article class="bento-card bg-white rounded-3xl p-6 border border-moss-line flex flex-col">
+          <span class="self-start px-3 py-1 rounded-full bg-terra-soft text-terra-dark text-xs font-bold mb-4">Date TBA &bull; A.Y. 2026–27</span>
+          <h3 class="font-serif font-bold text-xl text-pine mb-2">Eco Cinema Screening</h3>
+          <p class="text-sm text-ink/75 leading-relaxed mb-6 flex-grow">
+            Watch an inspiring environmental documentary followed by an open student conversation on local climate action.
+          </p>
+          <button type="button" onclick="openReminderToast('Eco Cinema Screening')" class="w-full py-2.5 rounded-xl bg-moss-mist hover:bg-pine text-pine hover:text-paper font-bold text-sm transition-colors">
+            Notify Me / Add Reminder
+          </button>
+        </article>
+      </div>
+
+      <!-- Tab Panel 2: Volunteer Registration Form -->
+      <div id="panel-register" class="hidden max-w-2xl mx-auto">
+        <form id="volunteerForm" class="bg-white rounded-3xl p-6 sm:p-8 border border-moss-line shadow-editorial space-y-4" novalidate>
+          <div>
+            <h3 class="font-serif font-bold text-2xl text-pine">Volunteer Registration</h3>
+            <p class="text-xs sm:text-sm text-ink/65 mt-1">Prototype form — validates cleanly on the client with no backend required.</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="vName" class="block text-xs font-bold text-pine uppercase tracking-wide mb-1.5">Full Name</label>
+              <input id="vName" type="text" required placeholder="Your full name" class="w-full px-4 py-2.5 rounded-xl border border-moss-line focus:outline-none focus:ring-2 focus:ring-moss text-sm" />
+            </div>
+            <div>
+              <label for="vBranch" class="block text-xs font-bold text-pine uppercase tracking-wide mb-1.5">Branch / Year</label>
+              <input id="vBranch" type="text" required placeholder="e.g., COMPS / SE" class="w-full px-4 py-2.5 rounded-xl border border-moss-line focus:outline-none focus:ring-2 focus:ring-moss text-sm" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="vEmail" class="block text-xs font-bold text-pine uppercase tracking-wide mb-1.5">Email Address</label>
+              <input id="vEmail" type="email" required placeholder="you@tcetmumbai.in" class="w-full px-4 py-2.5 rounded-xl border border-moss-line focus:outline-none focus:ring-2 focus:ring-moss text-sm" />
+            </div>
+            <div>
+              <label for="vInterest" class="block text-xs font-bold text-pine uppercase tracking-wide mb-1.5">Interest Area</label>
+              <select id="vInterest" class="w-full px-4 py-2.5 rounded-xl border border-moss-line focus:outline-none focus:ring-2 focus:ring-moss text-sm bg-white">
+                <option>Beach Cleanup &amp; Plantation Drives</option>
+                <option>Competitions &amp; AI Challenges</option>
+                <option>Creative Upcycling (Bandhan: Rewoven)</option>
+                <option>School Visits &amp; Outreach</option>
+                <option>E-Magazine &amp; Media</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-pine hover:bg-pine-mid text-paper font-bold text-sm transition-colors shadow-sm">
+            Register as Volunteer
+          </button>
+        </form>
+      </div>
+
+      <!-- Tab Panel 3: Past Highlights Log -->
+      <div id="panel-past" class="hidden max-w-3xl mx-auto">
+        <div class="bg-white rounded-3xl border border-moss-line p-6 sm:p-8 shadow-editorial">
+          <div class="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-moss-line">
+            <h3 class="font-serif font-bold text-xl text-pine">Confirmed Linktree Album Log</h3>
+            <a href="https://linktr.ee/greenclub23" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-terra hover:underline">Open Linktree &rarr;</a>
+          </div>
+          <ol class="space-y-3 text-sm">
+            <li class="flex items-center justify-between gap-3 py-2 border-b border-moss-mist"><span class="font-semibold text-pine">Beach Cleanup 26</span><span class="px-2.5 py-0.5 rounded-full bg-moss-mist text-moss text-xs font-semibold">Google Photos Album</span></li>
+            <li class="flex items-center justify-between gap-3 py-2 border-b border-moss-mist"><span class="font-semibold text-pine">Tree Plantation 26–27</span><span class="px-2.5 py-0.5 rounded-full bg-moss-mist text-moss text-xs font-semibold">Google Photos Album</span></li>
+            <li class="flex items-center justify-between gap-3 py-2 border-b border-moss-mist"><span class="font-semibold text-pine">Nirmalya</span><span class="px-2.5 py-0.5 rounded-full bg-moss-mist text-moss text-xs font-semibold">Google Photos Album</span></li>
+            <li class="flex items-center justify-between gap-3 py-2 border-b border-moss-mist"><span class="font-semibold text-pine">Bandhan Rewoven</span><span class="px-2.5 py-0.5 rounded-full bg-moss-mist text-moss text-xs font-semibold">Google Photos Album</span></li>
+            <li class="flex items-center justify-between gap-3 py-2 border-b border-moss-mist"><span class="font-semibold text-pine">Green Enigma</span><span class="px-2.5 py-0.5 rounded-full bg-moss-mist text-moss text-xs font-semibold">Google Photos Album</span></li>
+            <li class="flex items-center justify-between gap-3 py-2 border-b border-moss-mist"><span class="font-semibold text-pine">School Visit</span><span class="px-2.5 py-0.5 rounded-full bg-moss-mist text-moss text-xs font-semibold">Google Photos Album</span></li>
+            <li class="flex items-center justify-between gap-3 py-2 border-b border-moss-mist"><span class="font-semibold text-pine">Anti Ragging Week</span><span class="px-2.5 py-0.5 rounded-full bg-moss-mist text-moss text-xs font-semibold">Google Photos Album</span></li>
+            <li class="flex items-center justify-between gap-3 py-2"><span class="font-semibold text-pine">YEWS Ignite &amp; Felicitation Ceremony</span><span class="px-2.5 py-0.5 rounded-full bg-moss-mist text-moss text-xs font-semibold">Google Photos Album</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. E-MAGAZINE PREVIEW + 7. MINI ECO-QUIZ ==================== -->
+  <section id="magazine" class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-stretch">
+      <!-- Left: E-Magazine Editorial Slot -->
+      <div class="lg:col-span-7 bg-white rounded-3xl border border-moss-line p-6 sm:p-8 shadow-editorial flex flex-col">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="text-xs font-bold uppercase tracking-widest text-terra">E-Magazine &bull; Editorial Slot</span>
+          <div class="flex gap-1 bg-moss-mist p-1 rounded-full">
+            <button id="mag-tab-preview" onclick="switchMagTab('preview')" class="mag-tab px-3 py-1 rounded-full text-xs font-bold bg-pine text-paper">Read Preview</button>
+            <button id="mag-tab-pitch" onclick="switchMagTab('pitch')" class="mag-tab px-3 py-1 rounded-full text-xs font-bold text-pine/80">Pitch an Article</button>
+          </div>
+        </div>
+
+        <div id="mag-panel-preview" class="flex-grow flex flex-col justify-between">
+          <div>
+            <h2 class="font-serif font-bold text-2xl sm:text-3xl text-pine mb-3">
+              The Green Pulse / Prakriti
+            </h2>
+            <p class="text-sm text-ink/75 leading-relaxed mb-5">
+              Our upcoming student-edited digital publication slot showcasing eco-essays, campus sustainability notes,
+              photography from drives, and creative reflections. Replace this editable preview text with your official PDF issue whenever ready.
+            </p>
+            <div class="rounded-2xl bg-paper border border-dashed border-moss-line p-5 mb-6">
+              <p class="text-xs font-bold uppercase tracking-wider text-moss mb-1">Editable Issue Preview</p>
+              <p class="font-serif italic text-pine text-base leading-relaxed">
+                "Every campus habit—from how we celebrate festivals to how we handle waste—shapes the city we live in."
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" onclick="openMagModal()" class="px-5 py-2.5 rounded-full bg-pine text-paper text-sm font-semibold hover:bg-pine-mid transition-colors">
+              Open Reader Preview
+            </button>
+            <button type="button" onclick="switchMagTab('pitch')" class="px-5 py-2.5 rounded-full bg-moss-mist text-pine text-sm font-semibold hover:bg-moss-soft transition-colors">
+              Submit a Story Idea
+            </button>
+          </div>
+        </div>
+
+        <form id="mag-panel-pitch" class="hidden space-y-3.5" novalidate>
+          <h3 class="font-serif font-bold text-xl text-pine">Pitch an Article or Photo Essay</h3>
+          <input id="pitchTitle" type="text" required placeholder="Proposed headline / topic" class="w-full px-4 py-2.5 rounded-xl border border-moss-line focus:outline-none focus:ring-2 focus:ring-moss text-sm" />
+          <textarea id="pitchSummary" rows="3" required placeholder="Short summary of your eco-story, photo idea, or reflection..." class="w-full px-4 py-2.5 rounded-xl border border-moss-line focus:outline-none focus:ring-2 focus:ring-moss text-sm"></textarea>
+          <button type="submit" class="px-5 py-2.5 rounded-full bg-terra hover:bg-terra-dark text-white font-bold text-sm transition-colors">
+            Save Pitch (Demo)
+          </button>
+        </form>
+      </div>
+
+      <!-- Right: 7. Mini Interactive Eco-Quiz Corner -->
+      <div class="lg:col-span-5 bg-pine text-paper rounded-3xl p-6 sm:p-8 shadow-editorial flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-full bg-white/15 text-moss-soft text-[11px] font-bold uppercase tracking-wider">Eco-Quiz Corner</span>
+            <span id="quizScoreBadge" class="text-xs font-bold text-moss-soft">Score: 0 / 3</span>
+          </div>
+          <h2 class="font-serif font-bold text-2xl mb-1">Test Your Green Instinct</h2>
+          <p class="text-xs text-paper/75 mb-5">Inspired by <em>Green Enigma</em> &amp; <em>Debate Arena</em>.</p>
+
+          <div id="quizBody">
+            <p id="quizQuestion" class="text-sm sm:text-base font-semibold leading-snug mb-4"></p>
+            <div id="quizOptions" class="space-y-2.5"></div>
+            <p id="quizFeedback" class="text-xs text-moss-soft mt-3 min-h-[1.25rem]"></p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-4 mt-4 border-t border-white/15">
+          <span id="quizProgress" class="text-xs text-paper/70">Question 1 of 3</span>
+          <button id="quizNextBtn" type="button" onclick="nextQuizQuestion()" class="px-4 py-2 rounded-full bg-moss-soft text-pine text-xs font-bold hover:bg-white transition-colors">
+            Next Question
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. GALLERY & LINKTREE ALBUM HUB ==================== -->
+  <section id="gallery" class="py-16 sm:py-24 bg-white border-y border-moss-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-terra">Gallery &amp; Archive</span>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl text-pine tracking-tight mt-2 mb-3">
+          Linktree Album Hub
+        </h2>
+        <p class="text-sm text-ink/70">
+          Direct visual slots mapped to the Google Photos albums on
+          <a href="https://linktr.ee/greenclub23" target="_blank" rel="noopener noreferrer" class="font-bold text-pine underline decoration-moss">linktr.ee/greenclub23</a>.
+          Click any tile to preview.
+        </p>
+      </div>
+
+      <div id="galleryGrid" class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. COMMUNITY REFLECTIONS / JOIN THE MOVEMENT ==================== -->
+  <section id="community" class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-start">
+      <!-- Left: Share Your Experience Form -->
+      <div class="lg:col-span-7 bg-white rounded-3xl border border-moss-line p-6 sm:p-8 shadow-editorial">
+        <span class="text-xs font-bold uppercase tracking-widest text-terra">Community Reflections</span>
+        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-pine mt-1 mb-2">Share Your Drive Experience</h2>
+        <p class="text-sm text-ink/70 mb-5">Leave a reflection from a past event (stored locally in your browser session for this demo).</p>
+
+        <form id="reviewForm" class="space-y-4 mb-8" novalidate>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input id="revName" type="text" required placeholder="Your name (e.g., First-Year Student)" class="w-full px-4 py-2.5 rounded-xl border border-moss-line focus:outline-none focus:ring-2 focus:ring-moss text-sm" />
+            <div class="flex items-center gap-1.5 px-3 rounded-xl border border-moss-line bg-paper">
+              <span class="text-xs font-semibold text-ink/70 mr-1">Rating:</span>
+              <button type="button" data-star="1" class="star-btn text-xl text-amber-400">★</button>
+              <button type="button" data-star="2" class="star-btn text-xl text-amber-400">★</button>
+              <button type="button" data-star="3" class="star-btn text-xl text-amber-400">★</button>
+              <button type="button" data-star="4" class="star-btn text-xl text-amber-400">★</button>
+              <button type="button" data-star="5" class="star-btn text-xl text-amber-400">★</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="toggleTag(this)" class="ref-tag px-3 py-1 rounded-full text-xs font-semibold border border-moss-line bg-moss-mist text-pine">First-Time Volunteer</button>
+            <button type="button" onclick="toggleTag(this)" class="ref-tag px-3 py-1 rounded-full text-xs font-semibold border border-moss-line bg-paper text-ink/75">Beach Cleanup</button>
+            <button type="button" onclick="toggleTag(this)" class="ref-tag px-3 py-1 rounded-full text-xs font-semibold border border-moss-line bg-paper text-ink/75">Great Energy</button>
+            <button type="button" onclick="toggleTag(this)" class="ref-tag px-3 py-1 rounded-full text-xs font-semibold border border-moss-line bg-paper text-ink/75">Tree Plantation</button>
+          </div>
+
+          <textarea id="revText" rows="3" required placeholder="What did you enjoy or learn from the initiative?" class="w-full px-4 py-2.5 rounded-xl border border-moss-line focus:outline-none focus:ring-2 focus:ring-moss text-sm"></textarea>
+
+          <button type="submit" class="px-5 py-2.5 rounded-full bg-pine hover:bg-pine-mid text-paper text-sm font-bold transition-colors">
+            Post Reflection
+          </button>
+        </form>
+
+        <!-- Community Board -->
+        <div>
+          <h3 class="font-serif font-bold text-base text-pine mb-3">Community Board</h3>
+          <div id="reviewBoard" class="space-y-3">
+            <div class="p-4 rounded-2xl bg-paper border border-dashed border-moss-line text-sm text-ink/60 text-center">
+              Be the first to share your reflection from a TCET Green Club drive!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Be Part of the Change CTA Card -->
+      <div class="lg:col-span-5 bg-terra-soft border border-terra/30 rounded-3xl p-6 sm:p-8">
+        <span class="inline-block px-3 py-1 rounded-full bg-white text-terra-dark text-xs font-bold uppercase tracking-wider mb-4">
+          Be Part of the Change.
+        </span>
+        <h2 class="font-serif font-bold text-3xl text-pine leading-tight mb-3">
+          Every action counts.
+        </h2>
+        <p class="text-sm sm:text-base text-ink/80 leading-relaxed mb-6">
+          Join us in building a more sustainable campus and a greener community. Follow our updates,
+          explore past photo albums, and step into our next drive.
+        </p>
+        <div class="space-y-3">
+          <a
+            href="https://www.instagram.com/tcet_greenclub/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-between w-full px-5 py-3.5 rounded-2xl bg-pine text-paper font-bold text-sm hover:bg-pine-mid transition-colors"
+          >
+            <span>Instagram: @tcet_greenclub</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+          <a
+            href="https://linktr.ee/greenclub23"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-between w-full px-5 py-3.5 rounded-2xl bg-white border border-moss-line text-pine font-bold text-sm hover:bg-moss-mist transition-colors"
+          >
+            <span>Linktree: linktr.ee/greenclub23</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 10. FOOTER ==================== -->
+  <footer id="contact" class="bg-pine-deep text-paper/80 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+        <div class="lg:col-span-2">
+          <div class="flex items-center gap-3 mb-3">
+            <svg class="w-9 h-9 rounded-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="50" cy="50" r="48" fill="#FFFFFF" stroke="#52796F" stroke-width="4" />
+              <path d="M17 58 L38 29 L52 50 L62 37 L83 58 Z" fill="#1B4332" />
+              <path d="M14 65 Q38 57 55 67 T86 63 L86 72 Q50 83 14 72 Z" fill="#0EA5E9" />
+              <path d="M17 73 A37 37 0 0 0 83 73 Z" fill="#1B4332" />
+            </svg>
+            <span class="font-serif font-bold text-white text-xl">TCET's GREEN CLUB</span>
+          </div>
+          <p class="text-sm text-paper/70 max-w-md mb-2">
+            Thakur College of Engineering and Technology, Mumbai.
+            Raising awareness, one action at a time.
+          </p>
+          <p class="text-xs text-moss-soft font-semibold">Small Steps. Greener Future.</p>
+        </div>
+
+        <div>
+          <h4 class="font-serif font-bold text-white text-sm mb-3">Navigation</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#home" class="hover:text-moss-soft transition-colors">Home</a></li>
+            <li><a href="#about" class="hover:text-moss-soft transition-colors">About</a></li>
+            <li><a href="#initiatives" class="hover:text-moss-soft transition-colors">Initiatives</a></li>
+            <li><a href="#events" class="hover:text-moss-soft transition-colors">Events</a></li>
+            <li><a href="#gallery" class="hover:text-moss-soft transition-colors">Gallery</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-serif font-bold text-white text-sm mb-3">Official Handles</h4>
+          <ul class="space-y-2 text-sm">
+            <li>
+              <a href="https://www.instagram.com/tcet_greenclub/" target="_blank" rel="noopener noreferrer" class="hover:text-moss-soft transition-colors">
+                Instagram: @tcet_greenclub
+              </a>
+            </li>
+            <li>
+              <a href="https://linktr.ee/greenclub23" target="_blank" rel="noopener noreferrer" class="hover:text-moss-soft transition-colors">
+                Linktree: linktr.ee/greenclub23
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-paper/55">
+        <p>&copy; 2026 TCET's Green Club. All rights reserved.</p>
+        <p>Thakur College of Engineering &amp; Technology, Mumbai</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Initiative Detail Modal -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-pine-deep/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="modal-pop bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-moss-line">
+      <div id="modalBanner" class="h-36 p-6 flex flex-col justify-between text-white">
+        <button id="closeDetail" type="button" aria-label="Close modal" class="self-end w-8 h-8 rounded-full bg-black/25 hover:bg-black/40 flex items-center justify-center">✕</button>
+        <div>
+          <span id="modalCat" class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold uppercase tracking-wider mb-1"></span>
+          <h3 id="modalTitle" class="font-serif font-bold text-2xl leading-tight"></h3>
+        </div>
+      </div>
+      <div class="p-6">
+        <p id="modalDesc" class="text-sm text-ink/80 leading-relaxed mb-4"></p>
+        <div class="p-4 rounded-2xl bg-moss-mist text-xs text-pine mb-5">
+          <strong>Photo Archive:</strong> Check the corresponding album on <a href="https://linktr.ee/greenclub23" target="_blank" rel="noopener noreferrer" class="underline font-bold">linktr.ee/greenclub23</a>.
+        </div>
+        <div class="flex gap-3">
+          <a href="https://linktr.ee/greenclub23" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 rounded-xl bg-pine text-paper text-sm font-bold hover:bg-pine-mid transition-colors">Open Linktree</a>
+          <button type="button" onclick="closeDetailModal()" class="px-5 py-2.5 rounded-xl bg-moss-mist text-pine text-sm font-bold hover:bg-moss-soft">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Magazine Reader Modal -->
+  <div id="magModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-pine-deep/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="modal-pop bg-paper rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-moss-line">
+      <div class="flex items-start justify-between gap-4 pb-4 mb-4 border-b border-moss-line">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-terra">Editable Reader Preview</span>
+          <h3 class="font-serif font-bold text-2xl text-pine mt-0.5">The Green Pulse / Prakriti</h3>
+        </div>
+        <button type="button" onclick="closeMagModal()" class="w-8 h-8 rounded-full bg-moss-mist text-pine font-bold">✕</button>
+      </div>
+      <div class="space-y-3 text-sm text-ink/80 leading-relaxed mb-6">
+        <p>This slot is ready for TCET's Green Club digital magazine. When the editorial committee finalizes an issue, replace this preview text with the official article or link your PDF file here.</p>
+        <p class="font-serif italic text-pine">"Small Steps. Greener Future."</p>
+      </div>
+      <button type="button" onclick="closeMagModal()" class="w-full py-2.5 rounded-xl bg-pine text-paper font-bold text-sm">Close Preview</button>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-pine-deep/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="modal-pop bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl">
+      <div id="lightboxBanner" class="h-56 p-6 flex flex-col justify-end text-white relative">
+        <button type="button" onclick="closeLightbox()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/30 text-white font-bold">✕</button>
+        <p id="lightboxTitle" class="font-serif font-bold text-2xl"></p>
+        <p class="text-xs text-white/85">Google Photos Album &bull; linktr.ee/greenclub23</p>
+      </div>
+      <div class="p-5 flex items-center justify-between gap-3">
+        <p class="text-xs text-ink/65">Replace with authentic photos inside <code class="bg-moss-mist px-1 rounded text-pine">assets/</code>.</p>
+        <a href="https://linktr.ee/greenclub23" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2 rounded-xl bg-pine text-paper text-xs font-bold">Open Album</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-pine text-paper px-5 py-3 rounded-2xl shadow-xl border border-moss text-sm font-medium"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Authentic Initiatives Data (from @tcet_greenclub & linktr.ee/greenclub23)
+    const initiatives = [
+      { id: 'beach', title: 'Beach Cleanup Drive', cat: 'drives', label: 'Drive', desc: 'Coastal restoration and litter collection with student volunteers.', bg: 'linear-gradient(135deg, #0E7490, #1B4332)' },
+      { id: 'tree', title: 'Tree Plantation Drive', cat: 'drives', label: 'Drive', desc: 'Campus and community greenery through student-led sapling plantation.', bg: 'linear-gradient(135deg, #2D6A4F, #52796F)' },
+      { id: 'nirmalya', title: 'Nirmalya Collection / Post Visarjan Cleanup', cat: 'drives', label: 'Drive', desc: 'Eco-friendly festive floral waste management and cleanup action.', bg: 'linear-gradient(135deg, #3A5A40, #C86D51)' },
+      { id: 'ganpati-ai', title: 'Green Ganpati AI Challenge', cat: 'competitions', label: 'Competition', desc: 'Tech-meets-sustainability creative challenge celebrating eco-friendly devotion.', bg: 'linear-gradient(135deg, #1B4332, #9C6644)' },
+      { id: 'enigma', title: 'Green Enigma', cat: 'competitions', label: 'Competition', desc: 'Observe • Investigate • Solve — our signature eco-mystery event.', bg: 'linear-gradient(135deg, #122B20, #2D6A4F)' },
+      { id: 'bandhan', title: 'Bandhan: Rewoven', cat: 'competitions', label: 'Competition', desc: 'Best out of waste creative craft initiative turning discards into art.', bg: 'linear-gradient(135deg, #6B2D3A, #C86D51)' },
+      { id: 'school', title: 'School Visits', cat: 'community', label: 'Community', desc: 'Outreach and interactive environmental education for school students.', bg: 'linear-gradient(135deg, #2D6A4F, #74C69D)' },
+      { id: 'debate', title: 'Debate Arena', cat: 'awareness', label: 'Awareness', desc: 'Critical youth discourse on climate action and sustainability.', bg: 'linear-gradient(135deg, #1E3A5F, #52796F)' },
+      { id: 'cinema', title: 'Eco Cinema', cat: 'awareness', label: 'Awareness', desc: 'Environmental film screenings followed by open student discussions.', bg: 'linear-gradient(135deg, #1F2933, #1B4332)' },
+      { id: 'anti-ragging', title: 'Anti-Ragging Week', cat: 'awareness', label: 'Awareness', desc: 'Campus safety and promoting a positive, respectful student culture.', bg: 'linear-gradient(135deg, #7F1D1D, #374151)' },
+      { id: 'yews', title: 'YEWS Ignite & Felicitation Ceremony', cat: 'community', label: 'Community', desc: 'Student recognition and community gathering celebrating club efforts.', bg: 'linear-gradient(135deg, #1B4332, #C86D51)' },
+    ];
+
+    const galleryAlbums = [
+      { title: 'Beach Cleanup', bg: 'linear-gradient(135deg, #0E7490, #1B4332)' },
+      { title: 'Beach Cleanup 26', bg: 'linear-gradient(135deg, #0284C7, #2D6A4F)' },
+      { title: 'Green Enigma', bg: 'linear-gradient(135deg, #122B20, #40916C)' },
+      { title: 'Nirmalya', bg: 'linear-gradient(135deg, #3A5A40, #C86D51)' },
+      { title: 'Bandhan Rewoven', bg: 'linear-gradient(135deg, #6B2D3A, #C86D51)' },
+      { title: 'Tree Plantation 26–27', bg: 'linear-gradient(135deg, #2D6A4F, #74C69D)' },
+      { title: 'School Visit', bg: 'linear-gradient(135deg, #1B4332, #52796F)' },
+      { title: 'Anti Ragging Week', bg: 'linear-gradient(135deg, #7F1D1D, #374151)' },
+      { title: 'YEWS Ignite', bg: 'linear-gradient(135deg, #1B4332, #B08968)' },
+    ];
+
+    // Render Initiatives Bento Grid
+    const initGrid = document.getElementById('initiativesGrid');
+    function renderInitiatives(filter = 'all') {
+      const list = filter === 'all' ? initiatives : initiatives.filter(i => i.cat === filter);
+      initGrid.innerHTML = list.map(i => `
+        <article class="bento-card bg-white rounded-3xl overflow-hidden border border-moss-line flex flex-col">
+          <div class="h-36 p-5 flex flex-col justify-between text-white" style="background:${i.bg}">
+            <span class="self-start px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold uppercase tracking-wider">${i.label}</span>
+            <h3 class="font-serif font-bold text-lg leading-snug">${i.title}</h3>
+          </div>
+          <div class="p-5 flex flex-col flex-grow">
+            <p class="text-sm text-ink/75 leading-relaxed mb-4 flex-grow">${i.desc}</p>
+            <button type="button" onclick="openDetail('${i.id}')" class="w-full py-2.5 rounded-xl bg-moss-mist hover:bg-pine text-pine hover:text-paper text-sm font-bold transition-colors">
+              View Details
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+    document.querySelectorAll('.init-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.init-filter').forEach(b => {
+          b.className = 'init-filter px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-moss-line text-pine hover:bg-moss-mist transition-colors';
+        });
+        btn.className = 'init-filter px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-pine text-paper shadow-sm transition-colors';
+        renderInitiatives(btn.dataset.filter);
+      });
+    });
+
+    // Render Gallery Grid
+    document.getElementById('galleryGrid').innerHTML = galleryAlbums.map(a => `
+      <button type="button" onclick="openLightbox('${a.title}','${a.bg}')" class="bento-card relative h-40 sm:h-48 rounded-2xl overflow-hidden text-left p-4 flex flex-col justify-end text-white" style="background:${a.bg}">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-white/80">Album</span>
+        <span class="font-serif font-bold text-base sm:text-lg leading-tight">${a.title}</span>
+      </button>
+    `).join('');
+
+    // Events Tabs
+    function switchEventTab(tab) {
+      ['upcoming', 'register', 'past'].forEach(t => {
+        document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('tab-' + t);
+        if (t === tab) {
+          btn.className = 'event-tab flex-1 min-w-[130px] px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-pine text-paper transition-colors';
+        } else {
+          btn.className = 'event-tab flex-1 min-w-[130px] px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold text-ink/75 hover:text-pine transition-colors';
+        }
+      });
+    }
+
+    // E-Magazine Tabs & Modal
+    function switchMagTab(tab) {
+      document.getElementById('mag-panel-preview').classList.toggle('hidden', tab !== 'preview');
+      document.getElementById('mag-panel-pitch').classList.toggle('hidden', tab !== 'pitch');
+      document.getElementById('mag-tab-preview').className = tab === 'preview' ? 'mag-tab px-3 py-1 rounded-full text-xs font-bold bg-pine text-paper' : 'mag-tab px-3 py-1 rounded-full text-xs font-bold text-pine/80';
+      document.getElementById('mag-tab-pitch').className = tab === 'pitch' ? 'mag-tab px-3 py-1 rounded-full text-xs font-bold bg-pine text-paper' : 'mag-tab px-3 py-1 rounded-full text-xs font-bold text-pine/80';
+    }
+    function openMagModal() { document.getElementById('magModal').classList.replace('hidden', 'flex'); }
+    function closeMagModal() { document.getElementById('magModal').classList.replace('flex', 'hidden'); }
+
+    // Detail & Lightbox Modals
+    function openDetail(id) {
+      const i = initiatives.find(x => x.id === id);
+      if (!i) return;
+      document.getElementById('modalBanner').style.background = i.bg;
+      document.getElementById('modalCat').textContent = i.label;
+      document.getElementById('modalTitle').textContent = i.title;
+      document.getElementById('modalDesc').textContent = i.desc;
+      document.getElementById('detailModal').classList.replace('hidden', 'flex');
+    }
+    function closeDetailModal() { document.getElementById('detailModal').classList.replace('flex', 'hidden'); }
+    document.getElementById('closeDetail').addEventListener('click', closeDetailModal);
+
+    function openLightbox(title, bg) {
+      document.getElementById('lightboxBanner').style.background = bg;
+      document.getElementById('lightboxTitle').textContent = title;
+      document.getElementById('lightboxModal').classList.replace('hidden', 'flex');
+    }
+    function closeLightbox() { document.getElementById('lightboxModal').classList.replace('flex', 'hidden'); }
+
+    // Toast
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      el.classList.add('toast-in');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3500);
+    }
+    function openReminderToast(eventName) {
+      showToast(`Follow @tcet_greenclub on Instagram for confirmed dates of ${eventName}!`);
+    }
+
+    // Eco-Quiz Logic (3 questions)
+    const quizData = [
+      { q: 'What is "Nirmalya" typically collected during Ganesh Chaturthi drives?', opts: ['Floral & organic offerings', 'Plastic bottles', 'E-waste batteries'], ans: 0, note: 'Correct! Collecting Nirmalya keeps water bodies clean and enables composting.' },
+      { q: 'Which principle does "Bandhan: Rewoven" celebrate?', opts: ['Single-use packaging', 'Best out of waste upcycling', 'Fast fashion'], ans: 1, note: 'Spot on! Upcycling extends material life and reduces landfill waste.' },
+      { q: 'What is the most effective first step in the waste hierarchy?', opts: ['Landfilling', 'Reduce consumption', 'Incineration'], ans: 1, note: 'Yes! Reducing waste at the source saves the most energy and resources.' },
+    ];
+    let qIdx = 0, qScore = 0, qAnswered = false;
+    function renderQuiz() {
+      const item = quizData[qIdx];
+      qAnswered = false;
+      document.getElementById('quizQuestion').textContent = item.q;
+      document.getElementById('quizProgress').textContent = `Question ${qIdx + 1} of ${quizData.length}`;
+      document.getElementById('quizFeedback').textContent = '';
+      document.getElementById('quizOptions').innerHTML = item.opts.map((o, i) => `
+        <button type="button" onclick="answerQuiz(${i}, this)" class="quiz-opt w-full text-left px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-sm font-medium transition-colors">${o}</button>
+      `).join('');
+    }
+    function answerQuiz(i, btn) {
+      if (qAnswered) return;
+      qAnswered = true;
+      const item = quizData[qIdx];
+      if (i === item.ans) {
+        qScore++;
+        btn.classList.add('bg-moss-soft', 'text-pine', 'font-bold');
+        document.getElementById('quizFeedback').textContent = item.note;
+      } else {
+        btn.classList.add('bg-terra', 'text-white');
+        document.getElementById('quizFeedback').textContent = `Not quite — ${item.opts[item.ans]} is right.`;
+      }
+      document.getElementById('quizScoreBadge').textContent = `Score: ${qScore} / ${quizData.length}`;
+    }
+    function nextQuizQuestion() {
+      qIdx = (qIdx + 1) % quizData.length;
+      if (qIdx === 0) qScore = 0;
+      document.getElementById('quizScoreBadge').textContent = `Score: ${qScore} / ${quizData.length}`;
+      renderQuiz();
+    }
+
+    // Forms
+    document.getElementById('volunteerForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const n = document.getElementById('vName').value.trim();
+      const b = document.getElementById('vBranch').value.trim();
+      const em = document.getElementById('vEmail').value.trim();
+      if (!n || !b || !em.includes('@')) {
+        showToast('Please fill in your name, branch/year, and a valid email.');
+        return;
+      }
+      e.target.reset();
+      showToast(`Thanks, ${n}! Volunteer interest recorded (demo).`);
+    });
+    document.getElementById('mag-panel-pitch').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!document.getElementById('pitchTitle').value.trim()) {
+        showToast('Please add a topic headline for your pitch.');
+        return;
+      }
+      e.target.reset();
+      showToast('Story pitch saved locally (demo). Thank you!');
+    });
+
+    // Community Reflections
+    let currentRating = 5;
+    document.querySelectorAll('.star-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentRating = Number(btn.dataset.star);
+        document.querySelectorAll('.star-btn').forEach(s => {
+          s.classList.toggle('text-amber-400', Number(s.dataset.star) <= currentRating);
+          s.classList.toggle('text-moss-line', Number(s.dataset.star) > currentRating);
+        });
+      });
+    });
+    function toggleTag(btn) {
+      btn.classList.toggle('bg-moss-mist');
+      btn.classList.toggle('text-pine');
+      btn.classList.toggle('bg-paper');
+      btn.classList.toggle('text-ink/75');
+    }
+    const reviewBoard = document.getElementById('reviewBoard');
+    let firstReview = true;
+    document.getElementById('reviewForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('revName').value.trim();
+      const text = document.getElementById('revText').value.trim();
+      if (!name || !text) {
+        showToast('Please enter your name and reflection.');
+        return;
+      }
+      if (firstReview) { reviewBoard.innerHTML = ''; firstReview = false; }
+      const stars = '★'.repeat(currentRating) + '☆'.repeat(5 - currentRating);
+      const card = document.createElement('div');
+      card.className = 'p-4 rounded-2xl bg-paper border border-moss-line';
+      card.innerHTML = `<div class="flex items-center justify-between mb-1"><strong class="text-sm text-pine">${name}</strong><span class="text-amber-500 text-xs">${stars}</span></div><p class="text-xs sm:text-sm text-ink/75">${text}</p>`;
+      reviewBoard.prepend(card);
+      e.target.reset();
+      showToast('Reflection posted to the board (demo).');
+    });
+
+    // Mobile menu
+    const mBtn = document.getElementById('mobileMenuBtn');
+    const mMenu = document.getElementById('mobileMenu');
+    mBtn.addEventListener('click', () => {
+      const hidden = mMenu.classList.toggle('hidden');
+      document.getElementById('iconOpen').classList.toggle('hidden', !hidden);
+      document.getElementById('iconClose').classList.toggle('hidden', hidden);
+      mBtn.setAttribute('aria-expanded', String(!hidden));
+    });
+    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => {
+      mMenu.classList.add('hidden');
+      document.getElementById('iconOpen').classList.remove('hidden');
+      document.getElementById('iconClose').classList.add('hidden');
+    }));
+
+    // Init
+    renderInitiatives('all');
+    renderQuiz();
+  </script>
+</body>
+</html>
